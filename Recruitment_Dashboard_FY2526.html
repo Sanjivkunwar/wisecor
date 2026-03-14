@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wisecor — Recruitment Dashboard FY 2025-26</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f2f7;color:#1a202c;font-size:14px}
+.hdr{background:#1e3a5f;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hdr h1{font-size:17px;font-weight:700;color:#fff}
+.hdr p{font-size:11px;color:#93c5fd;margin-top:2px}
+.hdr-badge{background:#2d4a6e;color:#93c5fd;font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid #3b5d80}
+.fbar{background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fbar label{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-right:3px}
+.fbar select{font-size:12px;padding:5px 10px;border:1px solid #e2e8f0;border-radius:7px;background:#fff;color:#1a202c;cursor:pointer;outline:none}
+.fbar select:focus{border-color:#2563eb}
+.rbtn{margin-left:auto;font-size:12px;padding:5px 12px;border:1px solid #e2e8f0;border-radius:7px;background:#fff;color:#64748b;cursor:pointer}
+.rbtn:hover{background:#f8fafc}
+.fstatus{font-size:11px;color:#94a3b8;font-style:italic}
+.main{padding:16px 24px;max-width:1400px;margin:0 auto}
+.krow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--ac,#2563eb);border-radius:12px 0 0 12px}
+.klbl{font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.kval{font-size:22px;font-weight:700;line-height:1.1}
+.ksub{font-size:10px;color:#64748b;margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.row31{display:grid;grid-template-columns:2.2fr 1fr;gap:14px;margin-bottom:14px}
+.row21{display:grid;grid-template-columns:3fr 1.8fr;gap:14px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px}
+.ctitle{font-size:13px;font-weight:600;margin-bottom:3px}
+.csub{font-size:11px;color:#64748b;margin-bottom:12px}
+.cw{position:relative;width:100%}
+.tabs{display:flex;gap:4px;margin-bottom:10px}
+.tab{font-size:11px;padding:4px 10px;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;background:#fff;color:#64748b}
+.tab.on{background:#1e3a5f;color:#fff;border-color:#1e3a5f}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#64748b;margin-bottom:10px}
+.leg span{display:flex;align-items:center;gap:4px}
+.ld{width:9px;height:9px;border-radius:2px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#64748b;padding:6px 8px;border-bottom:2px solid #e2e8f0;text-align:left;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+tr:last-child td{border:none}
+tr:hover td{background:#f8fafc}
+.rb{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;font-size:10px;font-weight:700}
+.r1{background:#fef3c7;color:#92400e}
+.r2c{background:#f1f5f9;color:#475569}
+.r3{background:#fff7ed;color:#9a3412}
+.rn{background:#f8fafc;color:#94a3b8}
+.bo{width:80px;height:5px;background:#f1f5f9;border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle}
+.bi{height:5px;border-radius:3px}
+.hr-high{background:#dcfce7;color:#15803d;font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px}
+.hr-med{background:#fef9c3;color:#854d0e;font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px}
+.hr-low{background:#fee2e2;color:#991b1b;font-size:10px;font-weight:700;padding:2px 6px;border-radius:8px}
+.dleg{margin-top:8px}
+.dlegrow{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px}
+.footer{text-align:center;padding:16px;font-size:11px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:6px}
+@media(max-width:1050px){.krow{grid-template-columns:repeat(3,1fr)}.row2,.row31,.row21{grid-template-columns:1fr}}
+@media(max-width:600px){.krow{grid-template-columns:repeat(2,1fr)}.main{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div><h1>Wisecor Recruitment Dashboard — FY 2025-26</h1><p>Apr-25 to Feb-26 &nbsp;·&nbsp; 274 placements · 20 recruiters · Fully dynamic</p></div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+    <span class="hdr-badge">Data verified from source · Monthwise t sheet</span>
+    <span style="font-size:10px;color:#475569" id="stamp"></span>
+  </div>
+</div>
+<div class="fbar">
+  <div style="display:flex;align-items:center"><label>Month</label><select id="fM"><option value="">All Months</option></select></div>
+  <div style="display:flex;align-items:center"><label>Recruiter</label><select id="fR"><option value="">All Recruiters</option></select></div>
+  <div style="display:flex;align-items:center"><label>Vertical</label><select id="fV"><option value="">All Verticals</option></select></div>
+  <button class="rbtn" onclick="reset()">↺ Reset</button>
+  <span class="fstatus" id="fst"></span>
+</div>
+<div class="main">
+  <div class="krow">
+    <div class="kpi" style="--ac:#2563eb"><div class="klbl">Total Billing</div><div class="kval" id="k1">—</div><div class="ksub" id="k1s">—</div></div>
+    <div class="kpi" style="--ac:#16a34a"><div class="klbl">Closures</div><div class="kval" id="k2">—</div><div class="ksub" id="k2s">—</div></div>
+    <div class="kpi" style="--ac:#d97706"><div class="klbl">Billed Placements</div><div class="kval" id="k3">—</div><div class="ksub" id="k3s">—</div></div>
+    <div class="kpi" style="--ac:#7c3aed"><div class="klbl">Avg Billing/Placement</div><div class="kval" id="k4">—</div><div class="ksub">per billed closure</div></div>
+    <div class="kpi" style="--ac:#0f766e"><div class="klbl">Active Recruiters</div><div class="kval" id="k5">—</div><div class="ksub" id="k5s">—</div></div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <div class="ctitle">Monthly Billing (₹)</div>
+      <div class="csub">Revenue billed per joining month</div>
+      <div class="cw" style="height:210px"><canvas id="cMB"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Monthly Closures by Vertical</div>
+      <div class="csub">Placement count per month</div>
+      <div class="leg">
+        <span><span class="ld" style="background:#2563eb"></span>Client</span>
+        <span><span class="ld" style="background:#16a34a"></span>Internal</span>
+        <span><span class="ld" style="background:#d97706"></span>Outsourcing</span>
+      </div>
+      <div class="cw" style="height:183px"><canvas id="cMV"></canvas></div>
+    </div>
+  </div>
+  <div class="row31">
+    <div class="card">
+      <div class="ctitle">Recruiter Performance</div>
+      <div class="csub">Ranked by selected metric · Hit rate = billed ÷ total closures</div>
+      <div class="tabs">
+        <button class="tab on" onclick="switchTab(this,'billing')">Billing ₹</button>
+        <button class="tab" onclick="switchTab(this,'closures')">Closures</button>
+        <button class="tab" onclick="switchTab(this,'hitrate')">Hit Rate %</button>
+      </div>
+      <div id="rtbl"></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Vertical Billing Mix</div>
+      <div class="csub">Share of total billing ₹</div>
+      <div class="cw" style="height:170px"><canvas id="cVD"></canvas></div>
+      <div class="dleg" id="vdleg"></div>
+    </div>
+  </div>
+  <div class="row21">
+    <div class="card">
+      <div class="ctitle">Top Clients by Billing (₹)</div>
+      <div class="csub">Company names consolidated</div>
+      <div class="cw" id="ccw" style="height:300px"><canvas id="cCL"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">CTC Band Distribution</div>
+      <div class="csub">Annual CTC of placed candidates</div>
+      <div class="cw" style="height:300px"><canvas id="cCTC"></canvas></div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  Wisecor Services Pvt Ltd &nbsp;·&nbsp; Recruitment Dashboard FY 2025-26 &nbsp;·&nbsp;
+  274 records verified · Total ₹82,33,380 · Source: Monthwise t sheet
+</div>
+<script>
+// ── ALL 274 TRANSACTION RECORDS ── (m=month, r=recruiter, v=vertical, b=billing, c=ctc, co=company)
+const DATA=[{"m":"Apr-25","r":"Rajashri","v":"Client","b":14994,"c":180000,"co":"Bhanushali"},{"m":"Apr-25","r":"Chandresh","v":"Client","b":0,"c":541600,"co":"BLR Logistiks Ltd"},{"m":"Apr-25","r":"Smriti","v":"Client","b":39984,"c":480000,"co":"Bloom Aesthetic"},{"m":"Apr-25","r":"Rajashri","v":"Outsourcing","b":0,"c":264000,"co":"AMPA"},{"m":"Apr-25","r":"Meena","v":"Internal","b":0,"c":264000,"co":"Wisecor (Internal)"},{"m":"Apr-25","r":"Chandresh","v":"Internal","b":0,"c":288000,"co":"Wisecor (Internal)"},{"m":"Apr-25","r":"Shirisha","v":"Client","b":58310,"c":700000,"co":"Regime Tax Genie"},{"m":"Apr-25","r":"Rajashri","v":"Outsourcing","b":45000,"c":600000,"co":"Ascendas"},{"m":"Apr-25","r":"Chandresh","v":"Client","b":0,"c":168000,"co":"BLR Logistiks Ltd"},{"m":"Apr-25","r":"Chandresh","v":"Outsourcing","b":0,"c":252000,"co":"AMPA"},{"m":"Apr-25","r":"Chandresh","v":"Outsourcing","b":0,"c":240000,"co":"AMPA"},{"m":"Apr-25","r":"Chandresh","v":"Outsourcing","b":0,"c":264000,"co":"AMPA"},{"m":"Apr-25","r":"Rajashri","v":"Client","b":17993,"c":216000,"co":"BLR Logistiks Ltd"},{"m":"Apr-25","r":"Kinnari","v":"Outsourcing","b":0,"c":1000000,"co":"JSW Group"},{"m":"Apr-25","r":"Smriti","v":"Client","b":0,"c":300000,"co":"PEMAC Projects"},{"m":"Apr-25","r":"Smriti","v":"Client","b":0,"c":444000,"co":"Chemclotex"},{"m":"Apr-25","r":"Shirisha","v":"Client","b":23990,"c":288000,"co":"Regime Tax Genie"},{"m":"Apr-25","r":"Chandresh","v":"Internal","b":13500,"c":180000,"co":"Wisecor (Internal)"},{"m":"Apr-25","r":"Chandresh","v":"Outsourcing","b":0,"c":480000,"co":"Abhijit Dies & Tools"},{"m":"Apr-25","r":"Smriti","v":"Outsourcing","b":60000,"c":800000,"co":"JSW Group"},{"m":"Apr-25","r":"Kinnari","v":"Internal","b":22500,"c":300000,"co":"Wisecor (Internal)"},{"m":"Apr-25","r":"Chandresh","v":"Outsourcing","b":180000,"c":2400000,"co":"Abhijit Dies & Tools"},{"m":"Apr-25","r":"Rajashri","v":"Internal","b":0,"c":480000,"co":"S C Mehra & Associates"},{"m":"Apr-25","r":"Smriti","v":"Client","b":0,"c":700000,"co":"Sequretek IT Solutions"},{"m":"Apr-25","r":"Chandresh","v":"Outsourcing","b":0,"c":264000,"co":"AMPA"},{"m":"Apr-25","r":"Shirisha","v":"Client","b":0,"c":420000,"co":"Other"},{"m":"Apr-25","r":"Chandresh","v":"Client","b":91630,"c":1100000,"co":"Vinar Systems Pvt Ltd"},{"m":"Apr-25","r":"Shirisha","v":"Client","b":0,"c":444000,"co":"Leo Chemo"},{"m":"May-25","r":"Swati","v":"Internal","b":20700,"c":276000,"co":"Wisecor (Internal)"},{"m":"May-25","r":"Rajashri","v":"Internal","b":0,"c":540000,"co":"S C Mehra & Associates"},{"m":"May-25","r":"Rajashri","v":"Client","b":0,"c":300000,"co":"BLR Logistiks Ltd"},{"m":"May-25","r":"Swati","v":"Client","b":0,"c":1100000,"co":"Regime Tax Genie"},{"m":"May-25","r":"Kinnari","v":"Client","b":166600,"c":2000000,"co":"Poddar Tyres Ltd"},{"m":"May-25","r":"Smriti","v":"Client","b":33320,"c":400000,"co":"Regime Tax Genie"},{"m":"May-25","r":"Aarohee","v":"Client","b":104125,"c":1250000,"co":"Regime Tax Genie"},{"m":"May-25","r":"Chandresh","v":"Internal","b":0,"c":600000,"co":"Wisecor (Internal)"},{"m":"May-25","r":"Rajashri","v":"Client","b":59976,"c":720000,"co":"Techyelp Internet"},{"m":"May-25","r":"Ankit","v":"Client","b":0,"c":360000,"co":"Other"},{"m":"May-25","r":"Smriti","v":"Client","b":141610,"c":1700000,"co":"Kalpataru Ltd"},{"m":"May-25","r":"Rajashri","v":"Outsourcing","b":0,"c":216000,"co":"AMPA"},{"m":"May-25","r":"Meena","v":"Client","b":0,"c":4000000,"co":"Other"},{"m":"May-25","r":"Chandresh","v":"Outsourcing","b":31680,"c":422400,"co":"Abhijit Dies & Tools"},{"m":"May-25","r":"Rajashri","v":"Outsourcing","b":31500,"c":420000,"co":"Kalpataru Ltd"},{"m":"May-25","r":"Rajashri","v":"Internal","b":33300,"c":444000,"co":"S C Mehra & Associates"},{"m":"May-25","r":"Rajashri","v":"Outsourcing","b":0,"c":660000,"co":"Cipla"},{"m":"Jun-25","r":"Ankit","v":"Client","b":0,"c":420000,"co":"Leo Chemo"},{"m":"Jun-25","r":"Chandresh","v":"Internal","b":9000,"c":120000,"co":"Wisecor (Internal)"},{"m":"Jun-25","r":"Swati","v":"Client","b":14994,"c":180000,"co":"BLR Logistiks Ltd"},{"m":"Jun-25","r":"Swati","v":"Client","b":0,"c":1100000,"co":"Sequretek IT Solutions"},{"m":"Jun-25","r":"Rajashri","v":"Client","b":0,"c":360000,"co":"A B Nemani & Associates"},{"m":"Jun-25","r":"Shirisha","v":"Internal","b":18900,"c":252000,"co":"Wisecor (Internal)"},{"m":"Jun-25","r":"Rajashri","v":"Outsourcing","b":0,"c":650000,"co":"Cipla"},{"m":"Jun-25","r":"Rajashri","v":"Outsourcing","b":108750,"c":1450000,"co":"Kalpataru Ltd"},{"m":"Jun-25","r":"Rajashri","v":"Outsourcing","b":52500,"c":700000,"co":"Kalpataru Ltd"},{"m":"Jun-25","r":"Chandresh","v":"Client","b":85383,"c":1025000,"co":"BLR Logistiks Ltd"},{"m":"Jun-25","r":"Shirisha","v":"Client","b":67500,"c":900000,"co":"Aeroflex Industries Ltd"},{"m":"Jun-25","r":"Rajashri","v":"Outsourcing","b":31500,"c":420000,"co":"Akumentis Healthcare"},{"m":"Jun-25","r":"Chandresh","v":"Internal","b":20250,"c":270000,"co":"Wisecor (Internal)"},{"m":"Jun-25","r":"Chandresh","v":"Outsourcing","b":0,"c":429600,"co":"Abhijit Dies & Tools"},{"m":"Jun-25","r":"Shirisha","v":"Client","b":0,"c":753600,"co":"Regime Tax Genie"},{"m":"Jun-25","r":"Chandresh","v":"Outsourcing","b":0,"c":180000,"co":"Cipla"},{"m":"Jun-25","r":"Chandresh","v":"Client","b":18992,"c":228000,"co":"BLR Logistiks Ltd"},{"m":"Jun-25","r":"Ankit","v":"Internal","b":28350,"c":378000,"co":"Wisecor (Internal)"},{"m":"Jun-25","r":"Chandresh","v":"Client","b":24648,"c":295900,"co":"BLR Logistiks Ltd"},{"m":"Jun-25","r":"Chandresh","v":"Client","b":0,"c":204000,"co":"BLR Logistiks Ltd"},{"m":"Jun-25","r":"Ankit","v":"Internal","b":17100,"c":228000,"co":"Other"},{"m":"Jul-25","r":"Chandresh","v":"Outsourcing","b":32220,"c":429600,"co":"Abhijit Dies & Tools"},{"m":"Jul-25","r":"Chandresh","v":"Internal","b":52500,"c":700000,"co":"S C Mehra & Associates"},{"m":"Jul-25","r":"Ankit","v":"Outsourcing","b":42120,"c":561600,"co":"Kalpataru Ltd"},{"m":"Jul-25","r":"Rajashri","v":"Outsourcing","b":37800,"c":504000,"co":"Akumentis Healthcare"},{"m":"Jul-25","r":"Rajashri","v":"Client","b":24274,"c":291410,"co":"BLR Logistiks Ltd"},{"m":"Jul-25","r":"Swati","v":"Client","b":0,"c":900000,"co":"Regime Tax Genie"},{"m":"Jul-25","r":"Smriti","v":"Client","b":18136,"c":241812,"co":"Aeroflex Industries Ltd"},{"m":"Jul-25","r":"Ankit","v":"Client","b":17100,"c":228000,"co":"Aeroflex Industries Ltd"},{"m":"Jul-25","r":"Rajashri","v":"Outsourcing","b":36503,"c":486700,"co":"Kalpataru Ltd"},{"m":"Jul-25","r":"Rajashri","v":"Client","b":41650,"c":500000,"co":"Techyelp Internet"},{"m":"Jul-25","r":"Ankit","v":"Client","b":39701,"c":476600,"co":"BLR Logistiks Ltd"},{"m":"Jul-25","r":"Ankit","v":"Client","b":49980,"c":600000,"co":"PKMG & Company"},{"m":"Jul-25","r":"Ankit","v":"Outsourcing","b":0,"c":660000,"co":"Softcell Technologies"},{"m":"Jul-25","r":"Rajashri","v":"Internal","b":16200,"c":216000,"co":"Wisecor (Internal)"},{"m":"Jul-25","r":"Swati","v":"Internal","b":14400,"c":192000,"co":"Wisecor (Internal)"},{"m":"Jul-25","r":"Ankit","v":"Internal","b":0,"c":384000,"co":"Wisecor (Internal)"},{"m":"Jul-25","r":"Rajashri","v":"Internal","b":20700,"c":276000,"co":"Wisecor (Internal)"},{"m":"Jul-25","r":"Shirisha","v":"Client","b":22991,"c":276000,"co":"Chemclotex Corporation LLP"},{"m":"Jul-25","r":"Smriti","v":"Client","b":86250,"c":1150000,"co":"Aeroflex Industries Ltd"},{"m":"Jul-25","r":"Ankit","v":"Client","b":48364,"c":580600,"co":"BLR Logistiks Ltd"},{"m":"Jul-25","r":"Chandresh","v":"Internal","b":21780,"c":290400,"co":"Wisecor (Internal)"},{"m":"Jul-25","r":"Ankit","v":"Internal","b":54675,"c":729000,"co":"Wisecor (Internal)"},{"m":"Jul-25","r":"Pratima","v":"Outsourcing","b":13500,"c":180000,"co":"Cipla"},{"m":"Jul-25","r":"Pratima","v":"Client","b":28872,"c":346600,"co":"BLR Logistiks Ltd"},{"m":"Jul-25","r":"Smriti","v":"Client","b":29988,"c":360000,"co":"Vinar Systems Pvt Ltd"},{"m":"Jul-25","r":"Rajashri","v":"Outsourcing","b":43200,"c":576000,"co":"Greencell"},{"m":"Jul-25","r":"Chandresh","v":"Outsourcing","b":0,"c":264000,"co":"Tata Group"},{"m":"Jul-25","r":"Chandresh","v":"Outsourcing","b":63000,"c":840000,"co":"Akumentis Healthcare"},{"m":"Jul-25","r":"Pratima","v":"Outsourcing","b":0,"c":180000,"co":"Cipla"},{"m":"Jul-25","r":"Pratima","v":"Outsourcing","b":13500,"c":180000,"co":"Cipla"},{"m":"Jul-25","r":"Ankit","v":"Outsourcing","b":0,"c":232608,"co":"Abhijit Dies & Tools"},{"m":"Jul-25","r":"Rajashri","v":"Internal","b":45000,"c":600000,"co":"A B Nemani & Associates"},{"m":"Jul-25","r":"Ankit","v":"Outsourcing","b":75000,"c":1000000,"co":"Softcell Technologies"},{"m":"Jul-25","r":"Smriti","v":"Client","b":43806,"c":525888,"co":"LSquare Eco Products"},{"m":"Jul-25","r":"Ankit","v":"Client","b":29988,"c":360000,"co":"LG Brothers"},{"m":"Aug-25","r":"Rajashri","v":"Client","b":116620,"c":1400000,"co":"JSW Group"},{"m":"Aug-25","r":"Rajashri","v":"Client","b":0,"c":930000,"co":"BLR Logistiks Ltd"},{"m":"Aug-25","r":"Pratima","v":"Outsourcing","b":0,"c":180000,"co":"Cipla"},{"m":"Aug-25","r":"Pratima","v":"Outsourcing","b":0,"c":180000,"co":"Cipla"},{"m":"Aug-25","r":"Pratima","v":"Outsourcing","b":13500,"c":180000,"co":"Tata Group"},{"m":"Aug-25","r":"Pratima","v":"Outsourcing","b":13500,"c":180000,"co":"Cipla"},{"m":"Aug-25","r":"Chandresh","v":"Internal","b":0,"c":180000,"co":"Wisecor (Internal)"},{"m":"Aug-25","r":"Chandresh","v":"Client","b":0,"c":396000,"co":"Sorbe Biotechnology"},{"m":"Aug-25","r":"Rajashri","v":"Internal","b":88950,"c":1186000,"co":"Wisecor (Internal)"},{"m":"Aug-25","r":"Chitra","v":"Client","b":0,"c":330000,"co":"LG Brothers"},{"m":"Aug-25","r":"Shirisha","v":"Internal","b":0,"c":302400,"co":"Wisecor (Internal)"},{"m":"Aug-25","r":"Shirisha","v":"Client","b":19992,"c":240000,"co":"LSquare Eco Products"},{"m":"Aug-25","r":"Ankit","v":"Client","b":37485,"c":450000,"co":"Desjoyaux Pools"},{"m":"Aug-25","r":"Smriti","v":"Client","b":0,"c":1650000,"co":"Kalpataru Ltd"},{"m":"Aug-25","r":"Rajashri","v":"Outsourcing","b":0,"c":480000,"co":"Godrej Capital"},{"m":"Aug-25","r":"Rajashri","v":"Internal","b":26550,"c":354000,"co":"Wisecor (Internal)"},{"m":"Aug-25","r":"Meena","v":"Client","b":0,"c":850000,"co":"Shah & Taparia"},{"m":"Aug-25","r":"Ankit","v":"Client","b":0,"c":276380,"co":"BLR Logistiks Ltd"},{"m":"Aug-25","r":"Pratima","v":"Client","b":45115,"c":541600,"co":"BLR Logistiks Ltd"},{"m":"Aug-25","r":"Rajashri","v":"Client","b":41650,"c":500000,"co":"Sorbe Biotechnology"},{"m":"Aug-25","r":"Smriti","v":"Client","b":29988,"c":360000,"co":"Vinar Systems Pvt Ltd"},{"m":"Aug-25","r":"Meena","v":"Internal","b":20700,"c":276000,"co":"Wisecor (Internal)"},{"m":"Aug-25","r":"Ankit","v":"Client","b":0,"c":192000,"co":"BLR Logistiks Ltd"},{"m":"Sep-25","r":"Ankit","v":"Client","b":19992,"c":240000,"co":"BLR Logistiks Ltd"},{"m":"Sep-25","r":"Ankit","v":"Client","b":15994,"c":192000,"co":"BLR Logistiks Ltd"},{"m":"Sep-25","r":"Rajashri","v":"Client","b":32487,"c":390000,"co":"Sorbe Biotechnology"},{"m":"Sep-25","r":"Shirisha","v":"Client","b":33555,"c":447400,"co":"Aeroflex Industries Ltd"},{"m":"Sep-25","r":"Chandresh","v":"Internal","b":13500,"c":180000,"co":"Wisecor (Internal)"},{"m":"Sep-25","r":"Rajashri","v":"Outsourcing","b":36000,"c":480000,"co":"Godrej Capital"},{"m":"Sep-25","r":"Chandresh","v":"Client","b":34288,"c":411624,"co":"Kalpataru Ltd"},{"m":"Sep-25","r":"Rajashri","v":"Outsourcing","b":32220,"c":429600,"co":"Kalpataru Ltd"},{"m":"Sep-25","r":"Shilpa","v":"Client","b":31038,"c":372600,"co":"BLR Logistiks Ltd"},{"m":"Sep-25","r":"Shilpa","v":"Outsourcing","b":0,"c":390000,"co":"Godrej Capital"},{"m":"Sep-25","r":"Chandresh","v":"Client","b":91630,"c":1100000,"co":"Venus Wires"},{"m":"Sep-25","r":"Shirisha","v":"Client","b":104125,"c":1250000,"co":"Kalpataru Ltd"},{"m":"Sep-25","r":"Rajashri","v":"Client","b":63750,"c":850000,"co":"Shah & Taparia"},{"m":"Sep-25","r":"Shilpa","v":"Client","b":14994,"c":180000,"co":"BLR Logistiks Ltd"},{"m":"Sep-25","r":"Shilpa","v":"Outsourcing","b":0,"c":0,"co":"Kalpataru Ltd"},{"m":"Sep-25","r":"Chandresh","v":"Outsourcing","b":0,"c":0,"co":"Abhijit Dies & Tools"},{"m":"Sep-25","r":"Shirisha","v":"Client","b":112500,"c":1500000,"co":"Aeroflex Industries Ltd"},{"m":"Sep-25","r":"Chandresh","v":"Client","b":0,"c":0,"co":"BLR Logistiks Ltd"},{"m":"Sep-25","r":"Ankit","v":"Client","b":40500,"c":540000,"co":"Shah & Taparia"},{"m":"Sep-25","r":"Rajashri","v":"Client","b":0,"c":0,"co":"Kalpataru Ltd"},{"m":"Sep-25","r":"Smriti","v":"Client","b":59976,"c":720000,"co":"Kalpataru Ltd"},{"m":"Oct-25","r":"Shirisha","v":"Client","b":44982,"c":540000,"co":"Vinar Systems Pvt Ltd"},{"m":"Oct-25","r":"Shirisha","v":"Client","b":74970,"c":900000,"co":"Vinar Systems Pvt Ltd"},{"m":"Oct-25","r":"Anvita","v":"Client","b":0,"c":1800000,"co":"Other"},{"m":"Oct-25","r":"Ankit","v":"Outsourcing","b":36180,"c":482400,"co":"Kalpataru Ltd"},{"m":"Oct-25","r":"Smriti","v":"Client","b":99960,"c":1200000,"co":"Kalpataru Ltd"},{"m":"Oct-25","r":"Rajashri","v":"Internal","b":19800,"c":264000,"co":"Wisecor (Internal)"},{"m":"Oct-25","r":"Chandresh","v":"Client","b":54978,"c":660000,"co":"Abhijit Dies & Tools"},{"m":"Oct-25","r":"Rajashri","v":"Outsourcing","b":25990,"c":312000,"co":"Godrej Capital"},{"m":"Oct-25","r":"Rajashri","v":"Client","b":0,"c":216000,"co":"BLR Logistiks Ltd"},{"m":"Oct-25","r":"Kalpataru","v":"Outsourcing","b":0,"c":542400,"co":"Kalpataru Ltd"},{"m":"Oct-25","r":"Shirisha","v":"Internal","b":16200,"c":216000,"co":"Wisecor (Internal)"},{"m":"Oct-25","r":"Shreyas","v":"Client","b":31038,"c":372600,"co":"BLR Logistiks Ltd"},{"m":"Oct-25","r":"Shilpa Gupta","v":"Outsourcing","b":0,"c":537600,"co":"Kalpataru Ltd"},{"m":"Oct-25","r":"Shreyas","v":"Client","b":32120,"c":385600,"co":"BLR Logistiks Ltd"},{"m":"Oct-25","r":"Rajashri","v":"Internal","b":69255,"c":923400,"co":"Wisecor (Internal)"},{"m":"Oct-25","r":"Shirisha","v":"Client","b":0,"c":1600000,"co":"Kalpataru Ltd"},{"m":"Oct-25","r":"Kalpataru","v":"Outsourcing","b":0,"c":465600,"co":"Kalpataru Ltd"},{"m":"Oct-25","r":"Ankit","v":"Internal","b":54000,"c":720000,"co":"Wisecor (Internal)"},{"m":"Oct-25","r":"Kalpataru","v":"Outsourcing","b":0,"c":477600,"co":"Kalpataru Ltd"},{"m":"Oct-25","r":"Kalpataru","v":"Outsourcing","b":0,"c":525600,"co":"Kalpataru Ltd"},{"m":"Oct-25","r":"Shilpa Gupta","v":"Internal","b":46800,"c":624000,"co":"S C Mehra & Associates"},{"m":"Oct-25","r":"Kalpataru","v":"Outsourcing","b":0,"c":645600,"co":"Kalpataru Ltd"},{"m":"Nov-25","r":"Shilpa Das","v":"Client","b":27226,"c":363007,"co":"Aeroflex Industries Ltd"},{"m":"Nov-25","r":"Shilpa Gupta","v":"Internal","b":42750,"c":570000,"co":"Arsiare Consulting"},{"m":"Nov-25","r":"Shilpa Gupta","v":"Internal","b":0,"c":330000,"co":"Arsiare Consulting"},{"m":"Nov-25","r":"Shreyas","v":"Client","b":44982,"c":540000,"co":"Other"},{"m":"Nov-25","r":"Pratima","v":"Client","b":15994,"c":192000,"co":"BLR Logistiks Ltd"},{"m":"Nov-25","r":"Shreyas","v":"Client","b":28330,"c":340100,"co":"BLR Logistiks Ltd"},{"m":"Nov-25","r":"Shilpa Das","v":"Client","b":34986,"c":420000,"co":"Vinar Systems Pvt Ltd"},{"m":"Nov-25","r":"Shilpa Gupta","v":"Internal","b":33750,"c":450000,"co":"Arsiare Consulting"},{"m":"Nov-25","r":"Chandresh","v":"Outsourcing","b":99000,"c":1320000,"co":"WTPL"},{"m":"Nov-25","r":"Shilpa Gupta","v":"Outsourcing","b":54000,"c":720000,"co":"Cipla"},{"m":"Nov-25","r":"Shreyas","v":"Internal","b":24300,"c":324000,"co":"Wisecor (Internal)"},{"m":"Nov-25","r":"Shreyas","v":"Internal","b":90000,"c":1200000,"co":"Wisecor (Internal)"},{"m":"Nov-25","r":"Trupti","v":"Client","b":166600,"c":2000000,"co":"PKMG & Company"},{"m":"Nov-25","r":"Chandresh","v":"Client","b":183010,"c":2197000,"co":"Godrej Capital"},{"m":"Dec-25","r":"Shilpa Gupta","v":"Client","b":34286,"c":411600,"co":"BLR Logistiks Ltd"},{"m":"Dec-25","r":"Shirisha","v":"Client","b":67500,"c":900000,"co":"Aeroflex Industries Ltd"},{"m":"Dec-25","r":"Shirisha","v":"Internal","b":0,"c":265200,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Shirisha","v":"Client","b":0,"c":1600000,"co":"Other"},{"m":"Dec-25","r":"Shreyas","v":"Client","b":31038,"c":372600,"co":"BLR Logistiks Ltd"},{"m":"Dec-25","r":"Shreyas","v":"Outsourcing","b":0,"c":420000,"co":"Godrej Capital"},{"m":"Dec-25","r":"Pratima","v":"Outsourcing","b":0,"c":336000,"co":"Cipla"},{"m":"Dec-25","r":"Chandresh","v":"Internal","b":16200,"c":216000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Chandresh","v":"Outsourcing","b":0,"c":540000,"co":"Tata Group"},{"m":"Dec-25","r":"Pratima","v":"Client","b":58110,"c":697600,"co":"BLR Logistiks Ltd"},{"m":"Dec-25","r":"Trupti","v":"Outsourcing","b":44055,"c":587400,"co":"Kalpataru Ltd"},{"m":"Dec-25","r":"Trupti","v":"Internal","b":0,"c":180000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Shreyas","v":"Client","b":0,"c":0,"co":"Kalpataru Ltd"},{"m":"Dec-25","r":"Chandresh","v":"Internal","b":19992,"c":240000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Chandresh","v":"Internal","b":16200,"c":216000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Pratima","v":"Outsourcing","b":35100,"c":468000,"co":"Cipla"},{"m":"Dec-25","r":"Pratima","v":"Outsourcing","b":0,"c":360000,"co":"Other"},{"m":"Dec-25","r":"Shreyas","v":"Outsourcing","b":45000,"c":600000,"co":"Godrej Capital"},{"m":"Dec-25","r":"Smriti","v":"Client","b":0,"c":1020000,"co":"Other"},{"m":"Dec-25","r":"Shilpa Das","v":"Internal","b":63000,"c":840000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Chandresh","v":"Internal","b":34020,"c":453600,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Chandresh","v":"Internal","b":16200,"c":216000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Chandresh","v":"Internal","b":0,"c":120000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Shirisha","v":"Internal","b":28800,"c":384000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Pratima","v":"Outsourcing","b":25200,"c":336000,"co":"Other"},{"m":"Dec-25","r":"Shirisha","v":"Internal","b":28800,"c":384000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Shilpa Gupta","v":"Client","b":36452,"c":437600,"co":"BLR Logistiks Ltd"},{"m":"Dec-25","r":"Shreyas","v":"Outsourcing","b":36000,"c":480000,"co":"Godrej Capital"},{"m":"Dec-25","r":"Pratima","v":"Outsourcing","b":27540,"c":367200,"co":"Abhijit Dies & Tools"},{"m":"Dec-25","r":"Shilpa Gupta","v":"Internal","b":88500,"c":1180000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Shilpa Gupta","v":"Internal","b":14400,"c":192000,"co":"Wisecor (Internal)"},{"m":"Dec-25","r":"Shilpa Das","v":"Client","b":112500,"c":1500000,"co":"Shah & Taparia"},{"m":"Dec-25","r":"Shreyas","v":"Outsourcing","b":42750,"c":570000,"co":"Godrej Capital"},{"m":"Dec-25","r":"Trupti","v":"Client","b":0,"c":750000,"co":"PKMG & Company"},{"m":"Dec-25","r":"Pratima","v":"Outsourcing","b":42075,"c":561000,"co":"Kalpataru Ltd"},{"m":"Dec-25","r":"Pratima","v":"Outsourcing","b":34965,"c":466200,"co":"Kalpataru Ltd"},{"m":"Dec-25","r":"Pratima","v":"Client","b":0,"c":0,"co":"Other"},{"m":"Dec-25","r":"Shreyas","v":"Outsourcing","b":30000,"c":400000,"co":"Godrej Capital"},{"m":"Jan-26","r":"Pratima","v":"Client","b":0,"c":0,"co":"BLR Logistiks Ltd"},{"m":"Jan-26","r":"Shilpa Das","v":"Client","b":0,"c":950000,"co":"Diagonal Consultants"},{"m":"Jan-26","r":"Chandresh","v":"Internal","b":0,"c":1350000,"co":"Wisecor (Internal)"},{"m":"Jan-26","r":"Shirisha","v":"Client","b":0,"c":1140000,"co":"Other"},{"m":"Jan-26","r":"Pratima","v":"Client","b":0,"c":0,"co":"Other"},{"m":"Jan-26","r":"Shreyas","v":"Client","b":0,"c":0,"co":"BLR Logistiks Ltd"},{"m":"Jan-26","r":"Shilpa Das","v":"Internal","b":52500,"c":700000,"co":"Wisecor (Internal)"},{"m":"Jan-26","r":"Shilpa Gupta","v":"Client","b":31500,"c":420000,"co":"A B Nemani & Associates"},{"m":"Jan-26","r":"Shilpa Das","v":"Client","b":57920,"c":724000,"co":"Diagonal Consultants"},{"m":"Jan-26","r":"Shilpa Gupta","v":"Client","b":60000,"c":800000,"co":"Shah & Taparia"},{"m":"Jan-26","r":"Shilpa Gupta","v":"Client","b":40500,"c":540000,"co":"Shah & Taparia"},{"m":"Jan-26","r":"Smriti","v":"Client","b":50400,"c":720000,"co":"Other"},{"m":"Jan-26","r":"Mayuri Patil","v":"Client","b":43982,"c":528000,"co":"Poddar Tyres Ltd"},{"m":"Jan-26","r":"Pratima","v":"Outsourcing","b":37500,"c":500000,"co":"Kalpataru Ltd"},{"m":"Jan-26","r":"Shreyas","v":"Internal","b":61875,"c":825000,"co":"Other"},{"m":"Jan-26","r":"Mayuri Patil","v":"Client","b":45000,"c":600000,"co":"Aeroflex Industries Ltd"},{"m":"Jan-26","r":"Mayuri Patil","v":"Client","b":45000,"c":600000,"co":"Aeroflex Industries Ltd"},{"m":"Jan-26","r":"Shreyas","v":"Client","b":24990,"c":300000,"co":"BLR Logistiks Ltd"},{"m":"Jan-26","r":"Pratima","v":"Client","b":31038,"c":372600,"co":"BLR Logistiks Ltd"},{"m":"Jan-26","r":"Pratima","v":"Client","b":31038,"c":372600,"co":"BLR Logistiks Ltd"},{"m":"Jan-26","r":"Pratima","v":"Client","b":24790,"c":297600,"co":"BLR Logistiks Ltd"},{"m":"Jan-26","r":"Chandresh","v":"Client","b":27989,"c":336000,"co":"BLR Logistiks Ltd"},{"m":"Jan-26","r":"Shilpa Das","v":"Client","b":74400,"c":930000,"co":"Diagonal Consultants"},{"m":"Jan-26","r":"Shirisha","v":"Client","b":62475,"c":750000,"co":"KGyan Engineering LLP"},{"m":"Jan-26","r":"Trupti","v":"Internal","b":116250,"c":1550000,"co":"Wisecor (Internal)"},{"m":"Feb-26","r":"Smriti","v":"Client","b":0,"c":420000,"co":"Aeroflex Industries Ltd"},{"m":"Feb-26","r":"Shilpa Das","v":"Client","b":0,"c":420000,"co":"Aeroflex Industries Ltd"},{"m":"Feb-26","r":"Smriti","v":"Client","b":0,"c":1200000,"co":"Diagonal Consultants"},{"m":"Feb-26","r":"Shreyas","v":"Client","b":0,"c":0,"co":"Other"},{"m":"Feb-26","r":"Shilpa Gupta","v":"Client","b":32487,"c":390000,"co":"Other"},{"m":"Feb-26","r":"Chandresh","v":"Outsourcing","b":52500,"c":700000,"co":"Kalpataru Ltd"},{"m":"Feb-26","r":"Mayuri Patil","v":"Client","b":28876,"c":385009,"co":"Aeroflex Industries Ltd"},{"m":"Feb-26","r":"Chandresh","v":"Client","b":34986,"c":420000,"co":"Other"},{"m":"Feb-26","r":"Shreyas","v":"Outsourcing","b":34650,"c":462000,"co":"Tata Group"},{"m":"Feb-26","r":"Pratima","v":"Client","b":63525,"c":762600,"co":"BLR Logistiks Ltd"},{"m":"Feb-26","r":"Shreyas","v":"Outsourcing","b":33750,"c":450000,"co":"Godrej Capital"},{"m":"Feb-26","r":"Shreyas","v":"Outsourcing","b":31875,"c":425000,"co":"Godrej Capital"},{"m":"Feb-26","r":"Shilpa Das","v":"Client","b":31576,"c":421009,"co":"Aeroflex Industries Ltd"},{"m":"Feb-26","r":"Chandresh","v":"Outsourcing","b":0,"c":0,"co":"Kalpataru Ltd"},{"m":"Feb-26","r":"Pratima","v":"Outsourcing","b":35055,"c":467400,"co":"Abhijit Dies & Tools"},{"m":"Feb-26","r":"Pratima","v":"Outsourcing","b":49125,"c":655000,"co":"Kalpataru Ltd"},{"m":"Feb-26","r":"Smriti","v":"Client","b":34350,"c":458005,"co":"Aeroflex Industries Ltd"},{"m":"Feb-26","r":"Mayuri Patil","v":"Client","b":0,"c":975000,"co":"Aeroflex Industries Ltd"},{"m":"Feb-26","r":"Shreyas","v":"Client","b":36935,"c":443400,"co":"BLR Logistiks Ltd"},{"m":"Feb-26","r":"Shreyas","v":"Client","b":0,"c":491400,"co":"BLR Logistiks Ltd"},{"m":"Feb-26","r":"Trupti","v":"Internal","b":33750,"c":450000,"co":"Wisecor (Internal)"},{"m":"Feb-26","r":"Chandresh","v":"Outsourcing","b":75000,"c":1000000,"co":"Kalpataru Ltd"},{"m":"Feb-26","r":"Chandresh","v":"Client","b":28433,"c":379100,"co":"BLR Logistiks Ltd"},{"m":"Feb-26","r":"Rajshri","v":"Outsourcing","b":32355,"c":431400,"co":"Godrej Capital"},{"m":"Feb-26","r":"Mayuri Patil","v":"Internal","b":22500,"c":300000,"co":"Wisecor (Internal)"},{"m":"Feb-26","r":"Shilpa Gupta","v":"Outsourcing","b":30555,"c":407400,"co":"Godrej Capital"},{"m":"Feb-26","r":"Shilpa Gupta","v":"Outsourcing","b":33300,"c":444000,"co":"Other"},{"m":"Feb-26","r":"Shilpa Gupta","v":"Internal","b":36000,"c":480000,"co":"Wisecor (Internal)"},{"m":"Feb-26","r":"Shilpa Gupta","v":"Internal","b":33750,"c":450000,"co":"Wisecor (Internal)"},{"m":"Feb-26","r":"Shirisha","v":"Client","b":66640,"c":800000,"co":"Regime Tax Genie"}];
+
+const MONTHS=["Apr-25","May-25","Jun-25","Jul-25","Aug-25","Sep-25","Oct-25","Nov-25","Dec-25","Jan-26","Feb-26"];
+const VC={Client:'#2563eb',Internal:'#16a34a',Outsourcing:'#d97706'};
+const RC=['#2563eb','#16a34a','#d97706','#7c3aed','#0f766e','#dc2626','#0284c7','#db2777','#65a30d','#92400e','#0891b2','#6366f1','#f59e0b'];
+
+let fM='',fR='',fV='',recTab='billing',charts={};
+
+function fi(n){n=Math.round(n);if(n>=10000000)return'₹'+(n/10000000).toFixed(2)+' Cr';if(n>=100000)return'₹'+(n/100000).toFixed(1)+' L';if(n>=1000)return'₹'+(n/1000).toFixed(1)+'K';return'₹'+n;}
+function ff(n){return'₹'+Math.round(n).toLocaleString('en-IN');}
+function dc(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+
+// CORE: filter records by ALL active filters
+function filtered(){
+  return DATA.filter(d=>
+    (!fM||d.m===fM)&&
+    (!fR||d.r===fR)&&
+    (!fV||d.v===fV)
+  );
+}
+
+function initFilters(){
+  const sm=document.getElementById('fM'),sr=document.getElementById('fR'),sv=document.getElementById('fV');
+  MONTHS.forEach(m=>{const o=document.createElement('option');o.value=m;o.text=m;sm.appendChild(o);});
+  [...new Set(DATA.map(d=>d.r))].sort().forEach(r=>{const o=document.createElement('option');o.value=r;o.text=r;sr.appendChild(o);});
+  ['Client','Internal','Outsourcing'].forEach(v=>{const o=document.createElement('option');o.value=v;o.text=v;sv.appendChild(o);});
+  ['fM','fR','fV'].forEach(id=>{
+    document.getElementById(id).addEventListener('change',function(){
+      if(id==='fM')fM=this.value;
+      if(id==='fR')fR=this.value;
+      if(id==='fV')fV=this.value;
+      render();
+    });
+  });
+}
+
+function reset(){
+  document.getElementById('fM').value='';
+  document.getElementById('fR').value='';
+  document.getElementById('fV').value='';
+  fM='';fR='';fV='';
+  render();
+}
+
+function switchTab(btn,t){
+  recTab=t;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderRecruiterTable(filtered());
+}
+
+function render(){
+  const parts=[];
+  if(fM)parts.push(fM);if(fR)parts.push(fR);if(fV)parts.push(fV);
+  document.getElementById('fst').textContent=parts.length?'Filtered: '+parts.join(' · '):'';
+
+  const rows=filtered();
+  renderKPIs(rows);
+  renderMonthlyBilling(rows);
+  renderMonthlyVertical(rows);
+  renderRecruiterTable(rows);
+  renderVerticalDonut(rows);
+  renderClients(rows);
+  renderCTC(rows);
+}
+
+function renderKPIs(rows){
+  const totB=rows.reduce((s,d)=>s+d.b,0);
+  const billed=rows.filter(d=>d.b>0);
+  const avg=billed.length?Math.round(totB/billed.length):0;
+  const activeR=new Set(rows.filter(d=>d.b>0).map(d=>d.r)).size;
+  document.getElementById('k1').textContent=fi(totB);
+  document.getElementById('k1s').textContent=ff(totB);
+  document.getElementById('k2').textContent=rows.length;
+  document.getElementById('k2s').textContent=fM?fM:'Apr-25 to Feb-26';
+  document.getElementById('k3').textContent=billed.length;
+  document.getElementById('k3s').textContent=rows.length?Math.round(billed.length/rows.length*100)+'% hit rate':'—';
+  document.getElementById('k4').textContent=fi(avg);
+  document.getElementById('k5').textContent=activeR;
+  document.getElementById('k5s').textContent='with billing > 0';
+}
+
+function renderMonthlyBilling(rows){
+  // Aggregate from filtered records
+  const mb={};MONTHS.forEach(m=>mb[m]=0);
+  rows.forEach(d=>{if(mb[d.m]!==undefined)mb[d.m]+=d.b;});
+  const months=fM?[fM]:MONTHS;
+  const vals=months.map(m=>mb[m]||0);
+  const maxV=Math.max(...vals);
+  dc('cMB');
+  charts['cMB']=new Chart(document.getElementById('cMB'),{
+    type:'bar',
+    data:{labels:months,datasets:[{label:'Billing',data:vals,
+      backgroundColor:vals.map(v=>v===maxV&&v>0?'#2563eb':'#93c5fd'),
+      borderRadius:5,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>ff(c.raw)}}},
+      scales:{x:{ticks:{font:{size:11},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}}}}
+  });
+}
+
+function renderMonthlyVertical(rows){
+  const months=fM?[fM]:MONTHS;
+  const mv={};months.forEach(m=>mv[m]={Client:0,Internal:0,Outsourcing:0});
+  rows.forEach(d=>{if(mv[d.m]&&VC[d.v])mv[d.m][d.v]++;});
+  const verts=fV?[fV]:['Client','Internal','Outsourcing'];
+  dc('cMV');
+  charts['cMV']=new Chart(document.getElementById('cMV'),{
+    type:'bar',
+    data:{labels:months,datasets:verts.map(v=>({
+      label:v,data:months.map(m=>mv[m][v]||0),
+      backgroundColor:VC[v],borderRadius:3,borderSkipped:false}))},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{x:{stacked:true,ticks:{font:{size:11},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{stacked:true,ticks:{font:{size:10}},grid:{color:'#f1f5f9'}}}}
+  });
+}
+
+function renderVerticalDonut(rows){
+  const vb={Client:0,Internal:0,Outsourcing:0};
+  rows.forEach(d=>{if(VC[d.v])vb[d.v]+=d.b;});
+  const total=Object.values(vb).reduce((a,b)=>a+b,0);
+  const verts=fV?[fV]:['Client','Internal','Outsourcing'];
+  dc('cVD');
+  charts['cVD']=new Chart(document.getElementById('cVD'),{
+    type:'doughnut',
+    data:{labels:verts,datasets:[{data:verts.map(v=>vb[v]||0),
+      backgroundColor:verts.map(v=>VC[v]),borderWidth:2,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${ff(c.raw)} (${total?Math.round(c.raw/total*100):0}%)`}}},
+      cutout:'62%'}
+  });
+  document.getElementById('vdleg').innerHTML=verts.map(v=>{
+    const val=vb[v]||0;
+    return`<div class="dlegrow"><span style="width:10px;height:10px;border-radius:2px;background:${VC[v]};flex-shrink:0"></span><span style="flex:1;color:#64748b">${v}</span><span style="font-weight:600">${fi(val)}</span><span style="color:#64748b;min-width:32px;text-align:right">${total?Math.round(val/total*100):0}%</span></div>`;
+  }).join('');
+}
+
+function renderRecruiterTable(rows){
+  const rm={};
+  rows.forEach(d=>{
+    if(!rm[d.r])rm[d.r]={b:0,c:0,bl:0};
+    rm[d.r].b+=d.b;rm[d.r].c++;if(d.b>0)rm[d.r].bl++;
+  });
+  let sorted=Object.entries(rm).filter(([,v])=>v.c>0);
+  if(recTab==='billing')sorted.sort((a,b)=>b[1].b-a[1].b);
+  else if(recTab==='closures')sorted.sort((a,b)=>b[1].c-a[1].c);
+  else sorted.sort((a,b)=>(b[1].bl/Math.max(b[1].c,1))-(a[1].bl/Math.max(a[1].c,1)));
+
+  const maxV=sorted.length?recTab==='billing'?sorted[0][1].b:recTab==='closures'?sorted[0][1].c:100:1;
+
+  const rc=i=>i===0?'r1':i===1?'r2c':i===2?'r3':'rn';
+  document.getElementById('rtbl').innerHTML=`<table>
+    <thead><tr><th>#</th><th>Recruiter</th><th>${recTab==='billing'?'Billing':recTab==='closures'?'Closures':'Hit Rate'}</th><th style="width:90px">Bar</th><th>${recTab==='billing'?'Placements':recTab==='closures'?'Billing':'Billed/Total'}</th><th>Hit %</th></tr></thead>
+    <tbody>${sorted.map(([name,v],i)=>{
+      const val=recTab==='billing'?v.b:recTab==='closures'?v.c:Math.round(v.bl/Math.max(v.c,1)*100);
+      const sub=recTab==='billing'?v.c:recTab==='closures'?fi(v.b):v.bl+'/'+v.c;
+      const hr=Math.round(v.bl/Math.max(v.c,1)*100);
+      const pct=maxV>0?Math.round(val/maxV*100):0;
+      const col=RC[i%RC.length];
+      const hrc=hr>=70?'hr-high':hr>=40?'hr-med':'hr-low';
+      return`<tr>
+        <td><span class="rb ${rc(i)}">${i+1}</span></td>
+        <td style="font-weight:500">${name}</td>
+        <td style="font-weight:700;color:${col}">${recTab==='billing'?fi(val):recTab==='hitrate'?val+'%':val}</td>
+        <td><div class="bo"><div class="bi" style="width:${pct}%;background:${col}"></div></div></td>
+        <td style="color:#64748b;font-size:11px">${sub}</td>
+        <td><span class="${hrc}">${hr}%</span></td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+}
+
+function renderClients(rows){
+  const cm={};
+  rows.forEach(d=>{if(d.b>0){cm[d.co]=(cm[d.co]||0)+d.b;}});
+  const sorted=Object.entries(cm).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  const h=Math.max(300,sorted.length*22+60);
+  document.getElementById('ccw').style.height=h+'px';
+  dc('cCL');
+  charts['cCL']=new Chart(document.getElementById('cCL'),{
+    type:'bar',
+    data:{labels:sorted.map(([k])=>k.length>24?k.slice(0,22)+'…':k),
+          datasets:[{data:sorted.map(([,v])=>v),backgroundColor:'#0f766e',borderRadius:4}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>ff(c.raw)}}},
+      scales:{x:{ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}},
+              y:{ticks:{font:{size:10}},grid:{display:false}}}}
+  });
+}
+
+function renderCTC(rows){
+  const bins=[[0,200000],[200000,400000],[400000,600000],[600000,1000000],[1000000,1500000],[1500000,Infinity]];
+  const labs=['<2L','2-4L','4-6L','6-10L','10-15L','15L+'];
+  const counts=bins.map(([lo,hi])=>rows.filter(d=>d.c>=lo&&d.c<hi).length);
+  dc('cCTC');
+  charts['cCTC']=new Chart(document.getElementById('cCTC'),{
+    type:'bar',
+    data:{labels:labs,datasets:[{data:counts,
+      backgroundColor:['#93c5fd','#6ee7b7','#fde68a','#fca5a5','#c4b5fd','#a5f3fc'],
+      borderRadius:5,borderSkipped:false}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' candidates'}}},
+      scales:{x:{ticks:{font:{size:12}},grid:{display:false}},
+              y:{ticks:{font:{size:10}},grid:{color:'#f1f5f9'}}}}
+  });
+}
+
+document.getElementById('stamp').textContent='Generated '+new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+initFilters();
+render();
+</script>
+</body>
+</html>
