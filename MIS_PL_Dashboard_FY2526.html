@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wisecor — Recruitment P&L MIS FY 2025-26</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f2f7;color:#1a202c;font-size:14px}
+.hdr{background:#1e3a5f;padding:0}
+.htop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:15px 24px 10px}
+.hdr h1{font-size:17px;font-weight:700;color:#fff}
+.hdr p{font-size:11px;color:#93c5fd;margin-top:2px}
+.badge{background:#2d4a6e;color:#93c5fd;font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid #3b5d80}
+.tnav{display:flex;border-top:1px solid #2d4a6e;padding:0 24px;overflow-x:auto}
+.tnav button{font-size:12px;font-weight:500;padding:10px 16px;background:transparent;border:none;color:#93c5fd;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tnav button.on{color:#fff;border-bottom-color:#60a5fa}
+.tnav button:hover:not(.on){color:#e2e8f0}
+.fbar{background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fbar label{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.4px;margin-right:3px}
+.fbar select{font-size:12px;padding:5px 10px;border:1px solid #e2e8f0;border-radius:7px;background:#fff;cursor:pointer;outline:none}
+.fbar select:focus{border-color:#2563eb}
+.rbtn{margin-left:auto;font-size:12px;padding:5px 12px;border:1px solid #e2e8f0;border-radius:7px;background:#fff;color:#64748b;cursor:pointer}
+.rbtn:hover{background:#f8fafc}
+.main{padding:16px 24px;max-width:1400px;margin:0 auto}
+.pg{display:none}.pg.on{display:block}
+.krow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:16px}
+.krow5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.krow4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--ac,#2563eb);border-radius:12px 0 0 12px}
+.klbl{font-size:10px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.kval{font-size:20px;font-weight:700;line-height:1.1}
+.ksub{font-size:10px;color:#64748b;margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.row31{display:grid;grid-template-columns:2.2fr 1fr;gap:14px;margin-bottom:14px}
+.row13{display:grid;grid-template-columns:1fr 2fr;gap:14px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px}
+.ctitle{font-size:13px;font-weight:600;margin-bottom:3px}
+.csub{font-size:11px;color:#64748b;margin-bottom:12px}
+.cw{position:relative;width:100%}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#64748b;margin-bottom:10px}
+.leg span{display:flex;align-items:center;gap:4px}
+.ld{width:9px;height:9px;border-radius:2px;display:inline-block}
+table.dt{width:100%;border-collapse:collapse;font-size:12px}
+table.dt th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#64748b;padding:6px 8px;border-bottom:2px solid #e2e8f0;text-align:left;white-space:nowrap}
+table.dt td{padding:6px 8px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+table.dt .tot td{font-weight:700;background:#f8fafc;border-top:2px solid #e2e8f0;border-bottom:none}
+table.dt .section td{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#64748b;background:#f8fafc;padding:5px 8px;border-bottom:1px solid #e2e8f0}
+.pos{color:#16a34a;font-weight:600}
+.neg{color:#dc2626;font-weight:600}
+.dleg{margin-top:8px}
+.dlegrow{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:11px}
+.met{background:#dcfce7;color:#15803d;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.notmet{background:#fee2e2;color:#991b1b;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.pend{background:#f1f5f9;color:#64748b;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px}
+.exprow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #f8fafc;font-size:12px}
+.exprow:last-child{border:none}
+.footer{text-align:center;padding:14px;font-size:11px;color:#94a3b8;border-top:1px solid #e2e8f0;margin-top:6px}
+@media(max-width:1050px){.krow,.krow5,.krow4{grid-template-columns:repeat(3,1fr)}.row2,.row3,.row31,.row13{grid-template-columns:1fr}}
+@media(max-width:600px){.krow,.krow5,.krow4{grid-template-columns:repeat(2,1fr)}.main{padding:10px 12px}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="htop">
+    <div><h1>Wisecor — Recruitment P&amp;L MIS Dashboard FY 2025-26</h1><p>Apr-25 to Jan-26 · Monthly P&amp;L · Revenue Streams · Expenses · Targets</p></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+      <span class="badge">Source: Recruitment_MIS_2025-26.xlsx · Data Verified</span>
+      <span style="font-size:10px;color:#475569" id="stamp"></span>
+    </div>
+  </div>
+  <div class="tnav">
+    <button class="on" onclick="showPg('overview',this)">Overview</button>
+    <button onclick="showPg('pnl',this)">P&amp;L Statement</button>
+    <button onclick="showPg('revenue',this)">Revenue</button>
+    <button onclick="showPg('expenses',this)">Expenses</button>
+    <button onclick="showPg('targets',this)">Targets vs Actuals</button>
+  </div>
+</div>
+<div class="fbar">
+  <div style="display:flex;align-items:center"><label>Month</label><select id="fM"><option value="">All Months</option></select></div>
+  <button class="rbtn" onclick="reset()">↺ Reset</button>
+  <span style="font-size:11px;color:#94a3b8;font-style:italic" id="fst"></span>
+</div>
+<div class="main">
+
+<!-- OVERVIEW -->
+<div class="pg on" id="pg-overview">
+  <div class="krow">
+    <div class="kpi" style="--ac:#2563eb"><div class="klbl">Total Revenue</div><div class="kval" id="o-rev">—</div><div class="ksub" id="o-revs">—</div></div>
+    <div class="kpi" style="--ac:#dc2626"><div class="klbl">Total Cost</div><div class="kval" id="o-cost">—</div><div class="ksub" id="o-costs">—</div></div>
+    <div class="kpi" style="--ac:#16a34a"><div class="klbl">Net Profit</div><div class="kval" id="o-pft">—</div><div class="ksub" id="o-pfts">—</div></div>
+    <div class="kpi" style="--ac:#d97706"><div class="klbl">Total Salary</div><div class="kval" id="o-sal">—</div><div class="ksub" id="o-sals">—</div></div>
+    <div class="kpi" style="--ac:#7c3aed"><div class="klbl">Total OpEx</div><div class="kval" id="o-opex">—</div><div class="ksub">operational expenses</div></div>
+    <div class="kpi" style="--ac:#0f766e"><div class="klbl">Profit Months</div><div class="kval" id="o-pm">—</div><div class="ksub" id="o-pms">—</div></div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <div class="ctitle">Monthly Revenue vs Cost vs Profit (₹)</div>
+      <div class="csub">Blue=Revenue · Gray=Cost · Green/Red=Profit/Loss</div>
+      <div class="cw" style="height:220px"><canvas id="c-ov1"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Revenue by Stream — Stacked (₹)</div>
+      <div class="csub">Client · In-House WSPL · Outsourcing WSPL · WMSPL · WTPL</div>
+      <div class="leg">
+        <span><span class="ld" style="background:#2563eb"></span>Client</span>
+        <span><span class="ld" style="background:#16a34a"></span>In-House WSPL</span>
+        <span><span class="ld" style="background:#d97706"></span>Out. WSPL</span>
+        <span><span class="ld" style="background:#7c3aed"></span>WMSPL</span>
+        <span><span class="ld" style="background:#0f766e"></span>WTPL</span>
+      </div>
+      <div class="cw" style="height:190px"><canvas id="c-ov2"></canvas></div>
+    </div>
+  </div>
+  <div class="row3">
+    <div class="card">
+      <div class="ctitle">Cost Structure (Donut)</div>
+      <div class="csub">Salary vs Operating Expenses</div>
+      <div class="cw" style="height:190px"><canvas id="c-ov3"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Profit Margin % by Month</div>
+      <div class="csub">Net profit as % of revenue</div>
+      <div class="cw" style="height:190px"><canvas id="c-ov4"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Expense Category Mix</div>
+      <div class="csub">Breakdown of operating expenses</div>
+      <div class="cw" style="height:145px"><canvas id="c-ov5"></canvas></div>
+      <div id="ovleg" style="margin-top:6px;font-size:10px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- P&L -->
+<div class="pg" id="pg-pnl">
+  <div class="card" style="margin-bottom:14px">
+    <div class="ctitle">Monthly P&amp;L Statement</div>
+    <div class="csub">All figures in ₹ · Figures in parentheses ( ) are negative</div>
+    <div style="overflow-x:auto"><table class="dt" id="pnl-tbl"></table></div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <div class="ctitle">Revenue vs Total Cost (₹)</div>
+      <div class="csub">Blue=Revenue · Red=Total Cost</div>
+      <div class="cw" style="height:230px"><canvas id="c-pnl1"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Cumulative Profit (₹)</div>
+      <div class="csub">Running total from Apr-25</div>
+      <div class="cw" style="height:230px"><canvas id="c-pnl2"></canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- REVENUE -->
+<div class="pg" id="pg-revenue">
+  <div class="krow5">
+    <div class="kpi" style="--ac:#2563eb"><div class="klbl">Client Revenue</div><div class="kval" id="rv-c">—</div><div class="ksub" id="rv-cp">—</div></div>
+    <div class="kpi" style="--ac:#16a34a"><div class="klbl">In-House WSPL</div><div class="kval" id="rv-iw">—</div><div class="ksub" id="rv-iwp">—</div></div>
+    <div class="kpi" style="--ac:#d97706"><div class="klbl">Outsourcing WSPL</div><div class="kval" id="rv-ow">—</div><div class="ksub" id="rv-owp">—</div></div>
+    <div class="kpi" style="--ac:#7c3aed"><div class="klbl">In-House WMSPL</div><div class="kval" id="rv-wm">—</div><div class="ksub" id="rv-wmp">—</div></div>
+    <div class="kpi" style="--ac:#0f766e"><div class="klbl">Outsourcing WTPL</div><div class="kval" id="rv-wt">—</div><div class="ksub" id="rv-wtp">—</div></div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <div class="ctitle">Revenue Stream Trend — Stacked (₹)</div>
+      <div class="csub">Month-by-month revenue per stream</div>
+      <div class="leg">
+        <span><span class="ld" style="background:#2563eb"></span>Client</span>
+        <span><span class="ld" style="background:#16a34a"></span>In-House WSPL</span>
+        <span><span class="ld" style="background:#d97706"></span>Out. WSPL</span>
+        <span><span class="ld" style="background:#7c3aed"></span>WMSPL</span>
+        <span><span class="ld" style="background:#0f766e"></span>WTPL</span>
+      </div>
+      <div class="cw" style="height:240px"><canvas id="c-rv1"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Revenue Mix — Full Period</div>
+      <div class="csub">Share of total revenue by stream</div>
+      <div class="cw" style="height:190px"><canvas id="c-rv2"></canvas></div>
+      <div class="dleg" id="rv2leg"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ctitle">Revenue Detail Table (₹)</div>
+    <div class="csub">Month-wise breakdown of all streams</div>
+    <div style="overflow-x:auto"><table class="dt" id="rv-tbl"></table></div>
+  </div>
+</div>
+
+<!-- EXPENSES -->
+<div class="pg" id="pg-expenses">
+  <div class="krow4">
+    <div class="kpi" style="--ac:#d97706"><div class="klbl">Total Salary</div><div class="kval" id="ex-sal">—</div><div class="ksub">fixed staff cost</div></div>
+    <div class="kpi" style="--ac:#dc2626"><div class="klbl">Total OpEx</div><div class="kval" id="ex-opex">—</div><div class="ksub">rent, utilities, tools etc.</div></div>
+    <div class="kpi" style="--ac:#7c3aed"><div class="klbl">Naukri Portal</div><div class="kval" id="ex-nk">—</div><div class="ksub">job portal (₹35,417/mo)</div></div>
+    <div class="kpi" style="--ac:#0f766e"><div class="klbl">Salary % of Revenue</div><div class="kval" id="ex-sp">—</div><div class="ksub">cost efficiency</div></div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <div class="ctitle">Monthly OpEx — From Expense Sheets (₹)</div>
+      <div class="csub">Actual expenses per month (rent, electricity, mobile, IT, etc.)</div>
+      <div class="cw" style="height:230px"><canvas id="c-ex1"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Expense Category Breakdown</div>
+      <div class="csub">Total by category for selected period</div>
+      <div id="excatlist"></div>
+    </div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <div class="ctitle">Salary vs OpEx vs Naukri — Monthly (₹)</div>
+      <div class="csub">Three cost lines side by side</div>
+      <div class="cw" style="height:220px"><canvas id="c-ex2"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Monthly Salary Table</div>
+      <div class="csub">Fixed salary cost and % of revenue</div>
+      <div style="overflow-x:auto;margin-top:4px"><table class="dt" id="sal-tbl"></table></div>
+    </div>
+  </div>
+</div>
+
+<!-- TARGETS -->
+<div class="pg" id="pg-targets">
+  <div class="krow4">
+    <div class="kpi" style="--ac:#2563eb"><div class="klbl">Total Target (Aug–Mar)</div><div class="kval">₹32.00 L</div><div class="ksub">₹4L/month × 8 months</div></div>
+    <div class="kpi" style="--ac:#16a34a"><div class="klbl">Total Achievement</div><div class="kval" id="tg-ach">—</div><div class="ksub" id="tg-achs">—</div></div>
+    <div class="kpi" style="--ac:#dc2626"><div class="klbl">Total Shortfall</div><div class="kval" id="tg-sf">—</div><div class="ksub">vs ₹32L target</div></div>
+    <div class="kpi" style="--ac:#d97706"><div class="klbl">Months Target Met</div><div class="kval" id="tg-met">—</div><div class="ksub">out of 8 tracked</div></div>
+  </div>
+  <div class="row2">
+    <div class="card">
+      <div class="ctitle">Target (₹4L) vs Achievement — Monthly (₹)</div>
+      <div class="csub">Blue=Target · Green=Met · Red=Missed</div>
+      <div class="cw" style="height:240px"><canvas id="c-tg1"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="ctitle">Month-by-Month Target Tracker</div>
+      <div class="csub">₹4,00,000 monthly net profit target from Aug-25</div>
+      <table class="dt" id="tg-tbl"><thead><tr><th>Month</th><th>Target ₹</th><th>Achieved ₹</th><th>Variance ₹</th><th>Status</th></tr></thead><tbody id="tg-body"></tbody></table>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="footer">
+  Wisecor Services Private Limited &nbsp;·&nbsp; Recruitment P&amp;L MIS Dashboard FY 2025-26 &nbsp;·&nbsp;
+  Source: Recruitment_MIS_2025-26.xlsx · Data verified · <span id="gd"></span>
+</div>
+
+<script>
+// ── VERIFIED MIS DATA ──────────────────────────────────────────────
+const MIS={
+  months:["Apr-25","May-25","Jun-25","Jul-25","Aug-25","Sep-25","Oct-25","Nov-25","Dec-25","Jan-26"],
+  // each month: cr=client, iw=inhouse-wspl, ow=outsourcing-wspl, wm=inhouse-wmspl, wt=outsourcing-wtpl
+  // tr=total revenue, ew=expenses-wspl, np=naukri, te=total-expenses, fs=fixed-salary, tc=total-cost, pf=profit
+  S:{
+    "Apr-25":{cr:244535,iw:0,ow:45000,wm:0,wt:0,tr:289535,ew:25073.52,np:35416.67,te:60490.19,fs:250312,tc:310802.19,pf:-21267.19},
+    "May-25":{cr:258396,iw:56700,ow:271500,wm:0,wt:0,tr:586596,ew:30948,np:35416.67,te:88864.67,fs:243217,tc:332081.67,pf:254514.33},
+    "Jun-25":{cr:162019,iw:109800,ow:273930,wm:0,wt:0,tr:545749,ew:26374.5,np:35416.67,te:61791.17,fs:261833,tc:323624.17,pf:222124.83},
+    "Jul-25":{cr:643529,iw:205455,ow:238643,wm:0,wt:0,tr:1087627,ew:62809.17,np:35416.67,te:141425.84,fs:346469,tc:487894.84,pf:599732.16},
+    "Aug-25":{cr:235663,iw:156900,ow:162646,wm:0,wt:0,tr:555209,ew:135679.3,np:35416.67,te:218345.97,fs:281545,tc:499890.97,pf:55318.03},
+    "Sep-25":{cr:384827,iw:-88950,ow:68220,wm:0,wt:0,tr:364097,ew:41779.83,np:35416.67,te:77196.5,fs:328794,tc:405990.5,pf:-41893.5},
+    "Oct-25":{cr:549113,iw:-5175,ow:59760,wm:0,wt:99000,tr:603698,ew:53663,np:35416.67,te:125079.67,fs:390459,tc:515538.67,pf:88159.33},
+    "Nov-25":{cr:226488,iw:170055,ow:0,wm:0,wt:0,tr:396543,ew:86993.53,np:35416.67,te:122410.2,fs:348706,tc:471116.2,pf:-74573.2},
+    "Dec-25":{cr:310776,iw:111420,ow:274545,wm:76500,wt:99000,tr:872241,ew:74487.94,np:35416.67,te:138704.61,fs:374534,tc:513238.61,pf:359002.39},
+    "Jan-26":{cr:284482,iw:175392,ow:70065,wm:0,wt:0,tr:529939,ew:56259.26,np:35416.67,te:91675.93,fs:422466,tc:514141.93,pf:15797.07}
+  },
+  T:{
+    "Aug-25":{t:400000,a:55318.03,v:-344681.97},
+    "Sep-25":{t:400000,a:-41893.5,v:-441893.5},
+    "Oct-25":{t:400000,a:88159.33,v:-311840.67},
+    "Nov-25":{t:400000,a:-74573.2,v:-474573.2},
+    "Dec-25":{t:400000,a:359002.39,v:-40997.61},
+    "Jan-26":{t:400000,a:15797.07,v:-384202.93},
+    "Feb-26":{t:400000,a:529933.33,v:129933.33},
+    "Mar-26":{t:400000,a:0,v:-400000}
+  },
+  E:{
+    "Apr-25":{"Rent":8596,"Consultancy Fees":8297,"Electricity":2191,"Office Expenses":2150,"Mobile / Phone":2960,"Staff Welfare":880},
+    "May-25":{"Consultancy Fees":36909,"Rent":8596,"Electricity":2303,"Office Expenses":2002,"Mobile / Phone":3288,"Computer / IT":350},
+    "Jun-25":{"Commission & Brokerage":13332,"Rent":3571,"Office Expenses":2373,"Electricity":2281,"Mobile / Phone":2893,"Repair & Maintenance":1000,"Staff Welfare":924},
+    "Jul-25":{"Recruitment Expenses":31027,"Rent":24336,"Mobile / Phone":3234,"Electricity":1666,"Printing & Stationery":1107,"Office Expenses":942,"Repair & Maintenance":348,"Staff Welfare":150},
+    "Aug-25":{"Computer / IT":66780,"Rent":24336,"Office Expenses":22209,"Mobile / Phone":18207,"Electricity":3336,"Printing & Stationery":456,"Staff Welfare":346},
+    "Sep-25":{"Rent":24336,"Electricity":8862,"Mobile / Phone":4535,"Office Expenses":2900,"Printing & Stationery":700,"Staff Welfare":447},
+    "Oct-25":{"Rent":26034,"Consultancy Fees":7625,"Office Expenses":5860,"Staff Welfare":5829,"Mobile / Phone":4535,"Electricity":3420,"Common Expenses":360},
+    "Nov-25":{"Consultancy Fees":30817,"Rent":26034,"Mobile / Phone":23199,"Electricity":4566,"Office Expenses":1178,"Printing & Stationery":600,"Staff Welfare":831},
+    "Dec-25":{"Recruitment Expenses":28800,"Rent":26034,"Consultancy Fees":11081,"Electricity":4026,"Printing & Stationery":2030,"Computer / IT":900,"Mobile / Phone":1562,"Staff Welfare":399,"Courier":50,"Bank Charges":6},
+    "Jan-26":{"Rent":34712,"Consultancy Fees":8572,"Electricity":5124,"Mobile / Phone":5099,"Computer / IT":2750,"Bank Charges":3}
+  }
+};
+
+const SCOLS=['#2563eb','#16a34a','#d97706','#7c3aed','#0f766e'];
+const ECOLS=['#dc2626','#d97706','#2563eb','#16a34a','#7c3aed','#0f766e','#0284c7','#db2777','#65a30d','#92400e','#0891b2','#6366f1','#f59e0b','#78716c'];
+
+let fM='', charts={}, curPg='overview';
+
+function fi(n){n=Math.round(n);if(n>=10000000)return'₹'+(n/10000000).toFixed(2)+' Cr';if(n>=100000)return'₹'+(n/100000).toFixed(1)+' L';if(n>=1000)return'₹'+(n/1000).toFixed(1)+'K';return'₹'+n;}
+function ff(n){const abs=Math.round(Math.abs(n));const s=abs.toLocaleString('en-IN');return n<0?'(₹'+s+')':'₹'+s;}
+function dc(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
+
+// get filtered months
+function getMs(){return fM?[fM]:MIS.months;}
+
+// sum a key over selected months
+function sumK(k){return getMs().reduce((s,m)=>s+(MIS.S[m]?MIS.S[m][k]:0),0);}
+
+// aggregate expenses over selected months
+function sumE(){
+  const out={};
+  getMs().forEach(m=>{Object.entries(MIS.E[m]||{}).forEach(([k,v])=>{out[k]=(out[k]||0)+v;});});
+  return out;
+}
+
+function initFilters(){
+  const sel=document.getElementById('fM');
+  MIS.months.forEach(m=>{const o=document.createElement('option');o.value=m;o.text=m;sel.appendChild(o);});
+  sel.addEventListener('change',function(){fM=this.value;render();});
+}
+
+function reset(){document.getElementById('fM').value='';fM='';render();}
+
+function showPg(pg,btn){
+  document.querySelectorAll('.pg').forEach(el=>el.classList.remove('on'));
+  document.querySelectorAll('.tnav button').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+pg).classList.add('on');
+  btn.classList.add('on');
+  curPg=pg;
+  render();
+}
+
+function render(){
+  document.getElementById('fst').textContent=fM?'Filtered: '+fM:'';
+  if(curPg==='overview')renderOverview();
+  else if(curPg==='pnl')renderPnL();
+  else if(curPg==='revenue')renderRevenue();
+  else if(curPg==='expenses')renderExpenses();
+  else if(curPg==='targets')renderTargets();
+}
+
+// ── OVERVIEW ────────────────────────────────────────────────────────
+function renderOverview(){
+  const ms=getMs();
+  const rev=sumK('tr'),cost=sumK('tc'),pft=sumK('pf'),sal=sumK('fs'),opex=sumK('te');
+  const profMs=ms.filter(m=>MIS.S[m]&&MIS.S[m].pf>0).length;
+  const margin=rev>0?((pft/rev)*100).toFixed(1):'0.0';
+
+  document.getElementById('o-rev').textContent=fi(rev);
+  document.getElementById('o-revs').textContent=ff(rev);
+  document.getElementById('o-cost').textContent=fi(cost);
+  document.getElementById('o-costs').textContent=ff(cost);
+  document.getElementById('o-pft').textContent=fi(pft);
+  document.getElementById('o-pft').style.color=pft>=0?'#16a34a':'#dc2626';
+  document.getElementById('o-pfts').textContent='Margin: '+margin+'%';
+  document.getElementById('o-sal').textContent=fi(sal);
+  document.getElementById('o-sals').textContent=rev>0?((sal/rev)*100).toFixed(1)+'% of revenue':'—';
+  document.getElementById('o-opex').textContent=fi(opex);
+  document.getElementById('o-pm').textContent=profMs+'/'+ms.length;
+  document.getElementById('o-pms').textContent='months with profit';
+
+  // Chart 1: Rev / Cost / Profit
+  dc('c-ov1');
+  charts['c-ov1']=new Chart(document.getElementById('c-ov1'),{
+    type:'bar',
+    data:{labels:ms,datasets:[
+      {label:'Revenue',data:ms.map(m=>Math.round(MIS.S[m]?.tr||0)),backgroundColor:'#bfdbfe',borderRadius:4,order:2},
+      {label:'Total Cost',data:ms.map(m=>Math.round(MIS.S[m]?.tc||0)),backgroundColor:'#e2e8f0',borderRadius:4,order:2},
+      {label:'Profit/Loss',data:ms.map(m=>Math.round(MIS.S[m]?.pf||0)),
+       backgroundColor:ms.map(m=>(MIS.S[m]?.pf||0)>=0?'#16a34a':'#dc2626'),borderRadius:4,order:1}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+ff(c.raw)}}},
+      scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}}}}
+  });
+
+  // Chart 2: Stacked streams
+  const skeys=['cr','iw','ow','wm','wt'],slabs=['Client','In-House WSPL','Out. WSPL','WMSPL','WTPL'];
+  dc('c-ov2');
+  charts['c-ov2']=new Chart(document.getElementById('c-ov2'),{
+    type:'bar',
+    data:{labels:ms,datasets:skeys.map((k,i)=>({label:slabs[i],data:ms.map(m=>Math.round(MIS.S[m]?.[k]||0)),backgroundColor:SCOLS[i],borderRadius:3}))},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{x:{stacked:true,ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{stacked:true,ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}}}}
+  });
+
+  // Chart 3: Cost donut
+  dc('c-ov3');
+  charts['c-ov3']=new Chart(document.getElementById('c-ov3'),{
+    type:'doughnut',
+    data:{labels:['Fixed Salary','Operating Expenses'],datasets:[{data:[Math.round(sal),Math.round(opex)],backgroundColor:['#d97706','#dc2626'],borderWidth:2,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{font:{size:11},boxWidth:10}},tooltip:{callbacks:{label:c=>c.label+': '+ff(c.raw)+' ('+Math.round(c.raw/(sal+opex)*100)+'%)'}}},
+      cutout:'60%'}
+  });
+
+  // Chart 4: Margin %
+  dc('c-ov4');
+  charts['c-ov4']=new Chart(document.getElementById('c-ov4'),{
+    type:'bar',
+    data:{labels:ms,datasets:[{data:ms.map(m=>{const s=MIS.S[m];return s&&s.tr>0?parseFloat(((s.pf/s.tr)*100).toFixed(1)):0;}),
+      backgroundColor:ms.map(m=>(MIS.S[m]?.pf||0)>=0?'#bbf7d0':'#fecaca'),borderRadius:4,label:'Margin %'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw.toFixed(1)+'%'}}},
+      scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{ticks:{font:{size:10},callback:v=>v+'%'},grid:{color:'#f1f5f9'}}}}
+  });
+
+  // Chart 5: Expense donut
+  const ea=sumE();
+  const ent=Object.entries(ea).sort((a,b)=>b[1]-a[1]);
+  const etot=ent.reduce((s,[,v])=>s+v,0);
+  dc('c-ov5');
+  charts['c-ov5']=new Chart(document.getElementById('c-ov5'),{
+    type:'doughnut',
+    data:{labels:ent.map(([k])=>k),datasets:[{data:ent.map(([,v])=>Math.round(v)),backgroundColor:ECOLS,borderWidth:1,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+ff(c.raw)}}},cutout:'55%'}
+  });
+  document.getElementById('ovleg').innerHTML=ent.slice(0,5).map(([k,v],i)=>
+    `<div style="display:flex;align-items:center;gap:5px;margin-bottom:2px"><span style="width:7px;height:7px;border-radius:1px;background:${ECOLS[i]};flex-shrink:0"></span><span style="flex:1;color:#64748b;font-size:10px">${k}</span><span style="font-weight:600;font-size:10px">${fi(v)}</span></div>`
+  ).join('');
+}
+
+// ── P&L ──────────────────────────────────────────────────────────────
+function renderPnL(){
+  const ms=getMs();
+  const rows=[
+    {lbl:'Revenue',key:null,type:'section'},
+    {lbl:'Client Revenue',key:'cr',type:'rev'},
+    {lbl:'In-House WSPL',key:'iw',type:'rev'},
+    {lbl:'Outsourcing WSPL',key:'ow',type:'rev'},
+    {lbl:'In-House WMSPL',key:'wm',type:'rev'},
+    {lbl:'Outsourcing WTPL',key:'wt',type:'rev'},
+    {lbl:'Total Revenue',key:'tr',type:'total'},
+    {lbl:'Cost',key:null,type:'section'},
+    {lbl:'Fixed Salary',key:'fs',type:'cost'},
+    {lbl:'Operating Expenses (WSPL)',key:'ew',type:'cost'},
+    {lbl:'Naukri Portal',key:'np',type:'cost'},
+    {lbl:'Total Cost',key:'tc',type:'total'},
+    {lbl:'Net Profit / (Loss)',key:'pf',type:'profit'},
+  ];
+
+  const thead=`<thead><tr><th>Particulars</th>${ms.map(m=>`<th style="text-align:right">${m}</th>`).join('')}<th style="text-align:right">Total</th></tr></thead>`;
+  const tbody='<tbody>'+rows.map(row=>{
+    if(row.type==='section') return`<tr class="section"><td colspan="${ms.length+2}">${row.lbl}</td></tr>`;
+    const vals=ms.map(m=>MIS.S[m]?.[row.key]||0);
+    const tot=vals.reduce((s,v)=>s+v,0);
+    const isProfit=row.type==='profit';
+    const isTotal=row.type==='total';
+    const cls=isProfit||isTotal?'tot':'';
+    const cells=vals.map(v=>{
+      const neg=v<0;const disp=neg?`(₹${Math.round(Math.abs(v)).toLocaleString('en-IN')})`:ff(v);
+      const col=isProfit?(v>=0?'pos':'neg'):neg?'neg':'';
+      return`<td style="text-align:right" class="${col}">${v===0&&row.type==='rev'?'—':disp}</td>`;
+    }).join('');
+    const tcls=isProfit?(tot>=0?'pos':'neg'):'';
+    const tneg=tot<0;const tdisp=tneg?`(₹${Math.round(Math.abs(tot)).toLocaleString('en-IN')})`:ff(tot);
+    return`<tr class="${cls}"><td>${row.lbl}</td>${cells}<td style="text-align:right" class="${tcls}">${tdisp}</td></tr>`;
+  }).join('')+'</tbody>';
+  document.getElementById('pnl-tbl').innerHTML=thead+tbody;
+
+  dc('c-pnl1');
+  charts['c-pnl1']=new Chart(document.getElementById('c-pnl1'),{
+    type:'bar',
+    data:{labels:ms,datasets:[
+      {label:'Revenue',data:ms.map(m=>Math.round(MIS.S[m]?.tr||0)),backgroundColor:'#bfdbfe',borderRadius:4},
+      {label:'Total Cost',data:ms.map(m=>Math.round(MIS.S[m]?.tc||0)),backgroundColor:'#fca5a5',borderRadius:4}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:10}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+ff(c.raw)}}},
+      scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}}}}
+  });
+
+  let cum=0;
+  const cumData=ms.map(m=>{cum+=MIS.S[m]?.pf||0;return Math.round(cum);});
+  dc('c-pnl2');
+  charts['c-pnl2']=new Chart(document.getElementById('c-pnl2'),{
+    type:'line',
+    data:{labels:ms,datasets:[{label:'Cumulative Profit',data:cumData,
+      borderColor:cumData[cumData.length-1]>=0?'#16a34a':'#dc2626',
+      backgroundColor:cumData[cumData.length-1]>=0?'rgba(22,163,74,.1)':'rgba(220,38,38,.1)',
+      fill:true,tension:0.3,pointRadius:5,
+      pointBackgroundColor:cumData.map(v=>v>=0?'#16a34a':'#dc2626')}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>ff(c.raw)}}},
+      scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}}}}
+  });
+}
+
+// ── REVENUE ───────────────────────────────────────────────────────────
+function renderRevenue(){
+  const ms=getMs();
+  const skeys=['cr','iw','ow','wm','wt'],slabs=['Client','In-House WSPL','Outsourcing WSPL','In-House WMSPL','Outsourcing WTPL'];
+  const ids=[['rv-c','rv-cp'],['rv-iw','rv-iwp'],['rv-ow','rv-owp'],['rv-wm','rv-wmp'],['rv-wt','rv-wtp']];
+  const totR=sumK('tr');
+  skeys.forEach((k,i)=>{
+    const v=sumK(k);
+    document.getElementById(ids[i][0]).textContent=fi(v);
+    document.getElementById(ids[i][1]).textContent=totR>0?((v/totR)*100).toFixed(1)+'% of total':'0%';
+  });
+
+  dc('c-rv1');
+  charts['c-rv1']=new Chart(document.getElementById('c-rv1'),{
+    type:'bar',
+    data:{labels:ms,datasets:skeys.map((k,i)=>({label:slabs[i],data:ms.map(m=>Math.round(MIS.S[m]?.[k]||0)),backgroundColor:SCOLS[i],borderRadius:3}))},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{x:{stacked:true,ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{stacked:true,ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}}}}
+  });
+
+  const tots=skeys.map(k=>sumK(k));
+  dc('c-rv2');
+  charts['c-rv2']=new Chart(document.getElementById('c-rv2'),{
+    type:'doughnut',
+    data:{labels:slabs,datasets:[{data:tots.map(Math.round),backgroundColor:SCOLS,borderWidth:2,borderColor:'#fff'}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+': '+ff(c.raw)+' ('+Math.round(c.raw/totR*100)+'%)'}}},
+      cutout:'60%'}
+  });
+  document.getElementById('rv2leg').innerHTML=slabs.map((l,i)=>{
+    const v=tots[i];
+    return`<div class="dlegrow"><span style="width:9px;height:9px;border-radius:2px;background:${SCOLS[i]};flex-shrink:0"></span><span style="flex:1;color:#64748b">${l}</span><span style="font-weight:600">${fi(v)}</span><span style="color:#64748b;min-width:30px;text-align:right">${totR>0?((v/totR)*100).toFixed(1):0}%</span></div>`;
+  }).join('');
+
+  // Revenue table
+  const thead=`<thead><tr><th>Stream</th>${ms.map(m=>`<th style="text-align:right">${m}</th>`).join('')}<th style="text-align:right">Total</th></tr></thead>`;
+  const tbody='<tbody>'+skeys.map((k,i)=>{
+    const tot=ms.reduce((s,m)=>s+(MIS.S[m]?.[k]||0),0);
+    const cells=ms.map(m=>{const v=MIS.S[m]?.[k]||0;return`<td style="text-align:right;${v<0?'color:#dc2626':''}">${v===0?'—':ff(v)}</td>`;}).join('');
+    return`<tr><td style="font-weight:500">${slabs[i]}</td>${cells}<td style="text-align:right;font-weight:700">${ff(tot)}</td></tr>`;
+  }).join('')+`<tr class="tot"><td>Total Revenue</td>${ms.map(m=>`<td style="text-align:right">${ff(MIS.S[m]?.tr||0)}</td>`).join('')}<td style="text-align:right">${ff(sumK('tr'))}</td></tr></tbody>`;
+  document.getElementById('rv-tbl').innerHTML=thead+tbody;
+}
+
+// ── EXPENSES ──────────────────────────────────────────────────────────
+function renderExpenses(){
+  const ms=getMs();
+  const sal=sumK('fs'),opex=sumK('te'),nk=sumK('np'),rev=sumK('tr');
+  document.getElementById('ex-sal').textContent=fi(sal);
+  document.getElementById('ex-opex').textContent=fi(opex);
+  document.getElementById('ex-nk').textContent=fi(nk);
+  document.getElementById('ex-sp').textContent=rev>0?((sal/rev)*100).toFixed(1)+'%':'—';
+
+  // Monthly actual opex from sheets
+  const mOpex=ms.map(m=>Math.round(Object.values(MIS.E[m]||{}).reduce((s,v)=>s+v,0)));
+  dc('c-ex1');
+  charts['c-ex1']=new Chart(document.getElementById('c-ex1'),{
+    type:'bar',
+    data:{labels:ms,datasets:[{label:'OpEx',data:mOpex,backgroundColor:'#dc2626',borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>ff(c.raw)}}},
+      scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}}}}
+  });
+
+  const ea=sumE();
+  const ent=Object.entries(ea).sort((a,b)=>b[1]-a[1]);
+  const etot=ent.reduce((s,[,v])=>s+v,0);
+  document.getElementById('excatlist').innerHTML=ent.map(([k,v],i)=>`
+    <div class="exprow">
+      <span style="width:9px;height:9px;border-radius:2px;background:${ECOLS[i]||'#94a3b8'};flex-shrink:0"></span>
+      <span style="flex:1">${k}</span>
+      <div style="width:80px;height:5px;background:#f1f5f9;border-radius:3px;overflow:hidden;display:inline-block;vertical-align:middle">
+        <div style="width:${etot?Math.round(v/etot*100):0}%;height:5px;background:${ECOLS[i]||'#94a3b8'};border-radius:3px"></div>
+      </div>
+      <span style="font-weight:600;min-width:70px;text-align:right">${fi(v)}</span>
+    </div>`).join('')+
+    `<div class="exprow" style="border-top:2px solid #e2e8f0;margin-top:4px"><span style="flex:1;font-weight:700">Total OpEx</span><span style="font-weight:700;min-width:70px;text-align:right">${fi(etot)}</span></div>`;
+
+  dc('c-ex2');
+  charts['c-ex2']=new Chart(document.getElementById('c-ex2'),{
+    type:'bar',
+    data:{labels:ms,datasets:[
+      {label:'Fixed Salary',data:ms.map(m=>Math.round(MIS.S[m]?.fs||0)),backgroundColor:'#d97706',borderRadius:3},
+      {label:'Operating Expenses',data:ms.map(m=>Math.round(MIS.S[m]?.ew||0)),backgroundColor:'#dc2626',borderRadius:3},
+      {label:'Naukri Portal',data:ms.map(m=>Math.round(MIS.S[m]?.np||0)),backgroundColor:'#7c3aed',borderRadius:3},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:10}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+ff(c.raw)}}},
+      scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}}}}
+  });
+
+  // Salary table
+  document.getElementById('sal-tbl').innerHTML=`
+    <thead><tr><th>Month</th><th style="text-align:right">Fixed Salary ₹</th><th style="text-align:right">% of Revenue</th></tr></thead>
+    <tbody>${ms.map(m=>{
+      const s=MIS.S[m]?.fs||0,r=MIS.S[m]?.tr||0;
+      const pct=r>0?((s/r)*100).toFixed(1)+'%':'—';
+      return`<tr><td>${m}</td><td style="text-align:right;font-weight:600">${ff(s)}</td><td style="text-align:right;color:${r>0&&s/r>0.7?'#dc2626':'#64748b'}">${pct}</td></tr>`;
+    }).join('')}
+    <tr class="tot"><td>Total</td><td style="text-align:right">${ff(sumK('fs'))}</td><td style="text-align:right">${(()=>{const s=sumK('fs'),r=sumK('tr');return r>0?((s/r)*100).toFixed(1)+'%':'—';})()}</td></tr>
+    </tbody>`;
+}
+
+// ── TARGETS ──────────────────────────────────────────────────────────
+function renderTargets(){
+  const tms=Object.keys(MIS.T);
+  const totTgt=tms.reduce((s,m)=>s+MIS.T[m].t,0);
+  const totAch=tms.reduce((s,m)=>s+MIS.T[m].a,0);
+  const totVar=totAch-totTgt;
+  const metC=tms.filter(m=>MIS.T[m].a>=MIS.T[m].t&&MIS.T[m].a>0).length;
+
+  document.getElementById('tg-ach').textContent=fi(totAch);
+  document.getElementById('tg-achs').textContent=((totAch/totTgt)*100).toFixed(1)+'% of target';
+  document.getElementById('tg-sf').textContent=fi(Math.abs(totVar));
+  document.getElementById('tg-sf').style.color=totVar>=0?'#16a34a':'#dc2626';
+  document.getElementById('tg-met').textContent=metC+'/'+tms.length;
+
+  dc('c-tg1');
+  charts['c-tg1']=new Chart(document.getElementById('c-tg1'),{
+    type:'bar',
+    data:{labels:tms,datasets:[
+      {label:'Target ₹4L',data:tms.map(m=>MIS.T[m].t),backgroundColor:'#bfdbfe',borderRadius:4},
+      {label:'Achievement',data:tms.map(m=>Math.round(MIS.T[m].a)),
+       backgroundColor:tms.map(m=>MIS.T[m].a>=MIS.T[m].t&&MIS.T[m].a>0?'#16a34a':'#dc2626'),borderRadius:4}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:10}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+ff(c.raw)}}},
+      scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:0},grid:{display:false}},
+              y:{ticks:{font:{size:10},callback:v=>fi(v)},grid:{color:'#f1f5f9'}}}}
+  });
+
+  document.getElementById('tg-body').innerHTML=Object.entries(MIS.T).map(([m,t])=>{
+    const met=t.a>=t.t&&t.a>0;
+    const pend=t.a===0&&m==='Mar-26';
+    const badge=pend?'<span class="pend">Pending</span>':met?'<span class="met">✓ Met</span>':'<span class="notmet">✗ Not Met</span>';
+    const vneg=t.v<0;const vcls=t.v>=0?'pos':'neg';
+    return`<tr>
+      <td style="font-weight:500">${m}</td>
+      <td style="text-align:right">${ff(t.t)}</td>
+      <td style="text-align:right;font-weight:600">${t.a>0?ff(Math.round(t.a)):'—'}</td>
+      <td style="text-align:right" class="${vcls}">${vneg?ff(t.v):ff(t.v)}</td>
+      <td>${badge}</td>
+    </tr>`;
+  }).join('')+`<tr class="tot">
+    <td>Total</td>
+    <td style="text-align:right">${ff(3200000)}</td>
+    <td style="text-align:right">${ff(Math.round(totAch))}</td>
+    <td style="text-align:right" class="${totVar>=0?'pos':'neg'}">${ff(Math.round(totVar))}</td>
+    <td>${metC} of ${tms.length} met</td>
+  </tr>`;
+}
+
+document.getElementById('gd').textContent=new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+document.getElementById('stamp').textContent='Data verified · Generated '+new Date().toLocaleDateString('en-IN');
+initFilters();
+render();
+</script>
+</body>
+</html>
